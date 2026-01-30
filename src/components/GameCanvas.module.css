@@ -1,0 +1,45 @@
+.wrapper {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid hsl(var(--bg-secondary));
+}
+
+.canvas {
+    display: block;
+    background-color: #0F172A;
+    cursor: none;
+    /* Hide cursor for immersion */
+}
+
+.hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: white;
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    z-index: 10;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    display: flex;
+    gap: 20px;
+}
+
+.gameover {
+    color: var(--danger);
+    font-weight: bold;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
