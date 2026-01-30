@@ -14,7 +14,10 @@ import {
     COLORS,
 } from './constants';
 import { add, sub, normalize, scale, dist } from './utils';
-import { v4 as uuidv4 } from 'uuid';
+
+// Efficiency: Removed uuid import to use local counter
+let idCounter = 0;
+const getNextId = () => `id-${++idCounter}`;
 
 export class GameEngine {
     state: GameState;
@@ -32,7 +35,7 @@ export class GameEngine {
             snake.push({
                 x: center.x,
                 y: center.y + i * (GRID_SIZE / 2), // Overlap slightly for smooth look
-                id: uuidv4(),
+                id: getNextId(),
             });
         }
 
@@ -127,7 +130,7 @@ export class GameEngine {
         const newHead = {
             x: head.x + velocity.x * dt,
             y: head.y + velocity.y * dt,
-            id: uuidv4(), // concept: head is 'new', old head becomes body
+            id: getNextId(), // concept: head is 'new', old head becomes body
         };
 
         // Constraint to canvas
@@ -198,7 +201,7 @@ export class GameEngine {
             const angle = Math.random() * Math.PI * 2;
             const speed = Math.random() * 100 + 50;
             this.state.particles.push({
-                id: uuidv4(),
+                id: getNextId(),
                 x: pos.x,
                 y: pos.y,
                 velocity: {
@@ -221,7 +224,7 @@ export class GameEngine {
         const tail = this.state.snake[this.state.snake.length - 1];
         // Add multiple segments to prevent "snapping"
         for (let k = 0; k < 5; k++) {
-            this.state.snake.push({ ...tail, id: uuidv4() });
+            this.state.snake.push({ ...tail, id: getNextId() });
         }
         this.spawnItem();
 
@@ -235,7 +238,7 @@ export class GameEngine {
             x: Math.random() * (CANVAS_WIDTH - 40) + 20,
             y: Math.random() * (CANVAS_HEIGHT - 40) + 20,
             type: 'FOOD',
-            id: uuidv4(),
+            id: getNextId(),
         });
     }
 
@@ -243,7 +246,7 @@ export class GameEngine {
         this.state.wells.push({
             x: Math.random() * (CANVAS_WIDTH - 100) + 50,
             y: Math.random() * (CANVAS_HEIGHT - 100) + 50,
-            id: uuidv4(),
+            id: getNextId(),
             strength: 50,
             radius: 150,
         });

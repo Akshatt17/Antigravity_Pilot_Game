@@ -47,7 +47,7 @@ function App() {
   }, [mode]);
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container} role="main" aria-label="Game Application">
       <h1 className={styles.title}>Gravity Snake</h1>
 
       {mode === 'MENU' && (
@@ -56,19 +56,32 @@ function App() {
             {user ? (
               <>
                 <span>Pilot: {user.displayName}</span>
-                <button className={styles.btnSecondary} onClick={handleLogout}>Logout</button>
+                <button
+                  className={styles.btnSecondary}
+                  onClick={handleLogout}
+                  aria-label="Logout from your account"
+                >Logout</button>
               </>
             ) : (
-              <button className={styles.btnLogin} onClick={handleLogin}>Login with Google</button>
+              <button
+                className={styles.btnLogin}
+                onClick={handleLogin}
+                aria-label="Login with Google account"
+              >Login with Google</button>
             )}
           </div>
 
-          <button className={styles.btnPrimary} onClick={handleStart}>START ENGINE</button>
+          <button
+            className={styles.btnPrimary}
+            onClick={handleStart}
+            aria-label="Start Game"
+            autoFocus
+          >START ENGINE</button>
 
-          <div className={styles.leaderboard}>
+          <div className={styles.leaderboard} role="region" aria-label="Leaderboard">
             <h2>TOP PILOTS</h2>
-            {loading ? <p>Loading data...</p> : (
-              <ul>
+            {loading ? <p aria-live="polite">Loading data...</p> : (
+              <ul aria-label="High Scores List">
                 {leaderboard.length === 0 ? <p>No records found.</p> :
                   leaderboard.map(entry => (
                     <li key={entry.id}>
@@ -86,7 +99,11 @@ function App() {
       {mode === 'GAME' && <GameCanvas user={user} />}
 
       {mode === 'GAME' && (
-        <button className={styles.btnBack} onClick={() => setMode('MENU')}>ABORT MISSION</button>
+        <button
+          className={styles.btnBack}
+          onClick={() => setMode('MENU')}
+          aria-label="Return to Main Menu"
+        >ABORT MISSION</button>
       )}
     </div>
   )

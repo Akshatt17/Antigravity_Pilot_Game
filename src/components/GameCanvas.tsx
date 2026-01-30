@@ -170,6 +170,8 @@ export function GameCanvas({ user }: GameCanvasProps) {
                 width={CANVAS_WIDTH}
                 height={CANVAS_HEIGHT}
                 className={styles.canvas}
+                role="img"
+                aria-label="Game Screen"
             />
         </div>
     );
